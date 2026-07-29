@@ -1,0 +1,290 @@
+:root {
+    --primary-color: #f35836;
+    --text-color: #333;
+    --bg-color: #fefefe;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-serif: 'EB Garamond', 'Georgia', 'Times New Roman', serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-serif);
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.7;
+    font-size: 21px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 70px;
+}
+
+header h1 {
+    font-family: var(--font-serif);
+    font-size: 3.2rem;
+    font-weight: 600;
+    margin: 0;
+    color: #111;
+    letter-spacing: -0.5px;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 24px;
+}
+
+nav ul li a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-family: var(--font-serif);
+    transition: opacity 0.2s ease;
+}
+
+nav ul li a:hover {
+    opacity: 0.8;
+}
+
+/* Main Content */
+.subheading {
+    font-size: 2.0rem;
+    font-style: italic;
+    font-weight: normal;
+    margin-bottom: 45px;
+    color: #222;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 50px;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    
+    .profile-image-container {
+        grid-row: 1;
+        display: flex;
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+}
+
+.bio p {
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
+.bio p:last-child {
+    margin-bottom: 0;
+}
+
+.bio a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.bio a:hover {
+    text-decoration: underline;
+}
+
+.bio strong {
+    color: var(--primary-color);
+    font-weight: 600; /* Making them slightly bold but clearly colored */
+}
+
+.bio ul {
+    margin-top: 15px;
+    padding-left: 20px;
+}
+
+.bio li {
+    margin-bottom: 12px;
+}
+
+.profile-image-wrapper {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transform: scale(1.25); /* Zoom in by 25% */
+}
+
+/* Projects Page Styles */
+.projects-header {
+    margin-bottom: 40px;
+}
+
+.projects-header h2 {
+    font-size: 2.5rem;
+    font-weight: normal;
+    margin-bottom: 15px;
+    margin-top: 0;
+    color: #111;
+}
+
+.projects-header p {
+    font-size: 1.1rem;
+    color: #333;
+    margin: 0;
+}
+
+.projects-subheader {
+    font-size: 1.8rem;
+    font-weight: normal;
+    margin-bottom: 40px;
+    margin-top: 60px;
+    color: #111;
+}
+
+.projects-subheader a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.projects-subheader a:hover {
+    text-decoration: none;
+}
+
+.projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.project-item {
+    display: grid;
+    grid-template-columns: 100px 220px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.project-date {
+    color: #777;
+    font-size: 1rem;
+    padding-top: 2px;
+}
+
+.project-name a {
+    color: var(--primary-color);
+    text-decoration: underline;
+    font-size: 1rem;
+}
+
+.project-name a:hover {
+    text-decoration: none;
+}
+
+.project-description p {
+    font-size: 1rem;
+    margin: 0;
+    line-height: 1.6;
+    color: #333;
+}
+
+@media (max-width: 768px) {
+    .project-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .project-date {
+        font-size: 0.9rem;
+    }
+}
+
+/* Experience Page Styles */
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.experience-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.experience-date {
+    color: #777;
+    font-size: 1rem;
+    padding-top: 4px;
+    line-height: 1.4;
+}
+
+.experience-date small {
+    font-size: 0.85rem;
+    color: #999;
+}
+
+.experience-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.experience-role {
+    font-size: 1.3rem;
+    margin: 0 0 5px 0;
+    font-weight: 600;
+    color: #111;
+}
+
+.experience-company {
+    font-size: 1.05rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.experience-description {
+    margin: 0;
+    padding-left: 20px;
+    color: #333;
+}
+
+.experience-description li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .experience-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+}
